@@ -16,7 +16,7 @@ body,
 }
 
 body {
-  background-image: url("./images/desktop-my-baby.png");
+  background-image: url("/images/desktop-my-baby.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -26,7 +26,7 @@ body {
 
 @media (max-width: 900px) and (orientation: portrait) {
   body {
-    background-image: url("./images/tablet-my-baby.png");
+    background-image: url("/images/tablet-my-baby.png");
     background-position: center;
   }
 }
