@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config/api";
 import "../css/login.css";
 
 function Login() {
@@ -15,7 +16,7 @@ function Login() {
     setErrorMessage("");
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/access/login`, {
+      const response = await fetch(`${API_URL}/api/access/login`, {
           method: "POST",
 
           headers: {

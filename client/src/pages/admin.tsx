@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL, getImageUrl } from "../config/api";
 import "../css/admin.css";
 
 interface EntryData {
@@ -37,7 +38,7 @@ function Admin() {
 
   const fetchEntries = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/entries");
+      const response = await fetch(`${API_URL}/api/entries`);
       const data = await response.json();
 
       if (data.success) {
@@ -59,7 +60,7 @@ function Admin() {
     setAuthError("");
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/login`, {
+      const res = await fetch(`${API_URL}/api/entries/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ passcode }),
@@ -120,7 +121,7 @@ function Admin() {
     setMessage(null);
 
     try {
-      const response = await fetch("http://localhost:5000/api/entries", {
+      const response = await fetch(`${API_URL}/api/entries`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -160,7 +161,7 @@ function Admin() {
     if (!window.confirm(`Are you sure you want to delete entry for ${entryDate}?`)) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/entries/${id}`, {
+      const response = await fetch(`${API_URL}/api/entries/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${adminToken}`,
@@ -316,7 +317,7 @@ function Admin() {
                 <div className="admin-image-tags">
                   {images.map((img, index) => (
                     <div key={index} className="admin-image-tag">
-                      <img src={img} alt={`Memory ${index + 1}`} />
+                      <img src={getImageUrl(img)} alt={`Memory ${index + 1}`} />
                       <button type="button" onClick={() => handleRemoveImage(index)}>
                         ✕
                       </button>

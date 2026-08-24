@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { API_URL, getImageUrl } from "../config/api";
 import "../css/home.css";
 
 type ViewType = "journal" | "images";
@@ -61,7 +62,7 @@ function Home() {
   useEffect(() => {
     const fetchAllDates = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/entries");
+        const response = await fetch(`${API_URL}/api/entries`);
         const data = await response.json();
         if (data.success && Array.isArray(data.data)) {
           const dates = data.data.map((e: JournalEntry) => e.date);
@@ -117,7 +118,7 @@ function Home() {
 
     try {
       // Fetch entry and trigger markRead on backend when viewed
-      const res = await fetch(`http://localhost:5000/api/entries/${dateStr}?markRead=true`);
+      const res = await fetch(`${API_URL}/api/entries/${dateStr}?markRead=true`);
       const data = await res.json();
 
       if (data.success && data.data) {
@@ -295,7 +296,7 @@ function Home() {
                         {fetchedEntry.images.map((imgUrl, i) => (
                           <img
                             key={i}
-                            src={imgUrl}
+                            src={getImageUrl(imgUrl)}
                             alt={`Memory ${i + 1}`}
                             className="gallery-card-img"
                           />
